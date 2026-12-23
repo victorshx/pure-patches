@@ -5,7 +5,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.patch
+import app.purepatches.pure.settings.patchesSettingsPatch
 import app.purepatches.pure.shared.Constants.COMPATIBILITY_PURE
+import app.purepatches.pure.shared.PREFS_CLASS
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
@@ -25,14 +27,20 @@ val hideTypingStatusPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_PURE)
 
+    dependsOn(patchesSettingsPatch)
+
     execute {
         OutgoingTypingFingerprint.let {
             val unit = it.method.getInstruction<ReferenceInstruction>(it.instructionMatches.first().index).reference
             it.method.addInstructions(
                 0,
                 """
+                    invoke-static { }, $PREFS_CLASS->typing()Z
+                    move-result t0
+                    if-eqz t0, :vs_off
                     sget-object v0, $unit
                     return-object v0
+                    :vs_off
                 """
             )
         }

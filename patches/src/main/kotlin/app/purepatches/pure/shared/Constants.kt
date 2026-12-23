@@ -4,6 +4,8 @@ import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 
+const val PREFS_CLASS = "Lapp/purepatches/extension/Prefs;"
+
 object Constants {
     val COMPATIBILITY_PURE = Compatibility(
         name = "Pure",

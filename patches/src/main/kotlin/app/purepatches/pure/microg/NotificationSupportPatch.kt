@@ -1,13 +1,15 @@
 package app.purepatches.pure.microg
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.string
+import app.purepatches.pure.settings.patchesSettingsPatch
 import app.purepatches.pure.shared.Constants.COMPATIBILITY_PURE
+import app.purepatches.pure.shared.PREFS_CLASS
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 
 private const val ORIGINAL_SIGNATURE = "00891093725b43d0e45ee6b00a32a479d459e5ad"
@@ -33,11 +35,22 @@ val notificationSupportPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_PURE)
 
+    dependsOn(patchesSettingsPatch)
+
     execute {
         InstallationsCertHeaderFingerprint.let {
             val index = it.instructionMatches.last().index
             val valueRegister = it.method.getInstruction<FiveRegisterInstruction>(index).registerE
-            it.method.addInstruction(index, "const-string v$valueRegister, \"$ORIGINAL_SIGNATURE_UPPER\"")
+            it.method.addInstructions(
+                index,
+                """
+                    invoke-static { }, $PREFS_CLASS->notifications()Z
+                    move-result t0
+                    if-eqz t0, :vs_skip
+                    const-string v$valueRegister, "$ORIGINAL_SIGNATURE_UPPER"
+                    :vs_skip
+                """
+            )
         }
 
         resourceXml("AndroidManifest.xml").use { manifest ->

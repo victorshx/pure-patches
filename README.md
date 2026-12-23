@@ -11,7 +11,9 @@ Patches for the Pure dating app (`com.getpure.pure`), for use with Morphe.
 | Disable rating prompt | Stops the app from asking you to rate it |
 | Disable update prompt | Hides the in-app prompt to install a newer version |
 | Notification support | Restores push on a patched copy when you run a microG setup |
+| Facebook sign-in support | Lets Facebook sign in work on a re-signed copy by using the browser instead of the Facebook app |
 | Unlock premium | Treats your account as fully subscribed in the app (experimental) |
+| Settings screen | Adds a Victorshx Patches button in settings to turn individual patches on or off |
 
 Supported version: `3.39.583`
 <!-- PATCHES_END -->
