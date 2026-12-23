@@ -23,7 +23,7 @@ val unlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Treats your account as fully subscribed inside the app. Features the server " +
         "checks again on its side may still stay limited.",
-    default = false
+    default = true
 ) {
     compatibleWith(COMPATIBILITY_PURE)
 

@@ -150,7 +150,7 @@
     {
       "name": "Notification support",
       "description": "Restores push notifications on a patched copy when you run a microG setup in place of Google Play services.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -179,7 +179,7 @@
     {
       "name": "Unlock premium",
       "description": "Treats your account as fully subscribed inside the app. Features the server checks again on its side may still stay limited.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {

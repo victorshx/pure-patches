@@ -29,7 +29,7 @@ val notificationSupportPatch = patch(
     name = "Notification support",
     description = "Restores push notifications on a patched copy when you run a microG setup " +
         "in place of Google Play services.",
-    default = false
+    default = true
 ) {
     compatibleWith(COMPATIBILITY_PURE)
 
