@@ -14,7 +14,7 @@ group = "app.purepatches"
 
 patches {
     about {
-        name = "Unofficial Pure Patches"
+        name = "Victorshx Patches"
         description = "Patches for the Pure dating app"
         source = "https://github.com/victorshx/pure-patches"
         author = "victorshx"

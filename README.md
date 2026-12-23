@@ -1,4 +1,4 @@
-# Unofficial Pure Patches
+# Victorshx Patches
 
 Patches for the Pure dating app (`com.getpure.pure`), for use with Morphe.
 
